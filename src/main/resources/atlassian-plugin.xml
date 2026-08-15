@@ -1,5 +1,5 @@
-<atlassian-plugin key="ca.appbox.jira.issue-dependency-viewer"
-	name="foresight" plugins-version="2">
+<atlassian-plugin key="${project.groupId}.${project.artifactId}"
+	name="${project.name}" plugins-version="2">
 	<plugin-info>
 		<description>${project.description}</description>
 		<version>${project.version}</version>
@@ -8,8 +8,7 @@
 
 	<resource type="i18n" name="i18n" location="foresight" />
 
-	<web-resource name="Foresight Resources"
-		key="foresight-resources">
+	<web-resource name="Foresight Resources" key="foresight-resources">
 		<dependency>com.atlassian.auiplugin:ajs</dependency>
 		<dependency>jira.webresources:jira-global</dependency>
 		<resource type="download" name="foresight.css" location="/css/foresight.css" />
@@ -20,18 +19,8 @@
 		<context>jira.browse.project</context>
 		<context>jira.navigator.simple</context>
 		<context>jira.navigator.advanced</context>
+		<context>atl.general</context>
 	</web-resource>
-	
-	<web-item key="jira-foresight-admin" name="XProduct Admin" section="system.admin/globalsettings" weight="10" application="jira">
-	  <description>Link to JIRA Foresight admin page.</description> 
-	  <label key="ca.appbox.jira.plugins.issuedependencyviewer.admin_title" /> 
-	  <link linkId="foresight-admin-link">/plugins/servlet/foresight-admin</link> 
-	</web-item>
-
-	<component-import key="pluginSettingsFactory" interface="com.atlassian.sal.api.pluginsettings.PluginSettingsFactory" />
-	<component-import key="userManager" interface="com.atlassian.sal.api.user.UserManager" />
-	<component-import key="loginUriProvider" interface="com.atlassian.sal.api.auth.LoginUriProvider" />
-	<component-import key="renderer" interface="com.atlassian.templaterenderer.velocity.one.six.VelocityTemplateRenderer" />
 
 	<servlet name="Foresight Dependency Graph Servlet" 
 		key="foresight-graph-servlet"
@@ -44,24 +33,27 @@
 		class="ca.appbox.jira.plugins.issuedependencyviewer.servlets.ForesightSettingsServlet">
 		<url-pattern>/foresight-settings</url-pattern>
 	</servlet>
-	
-	<servlet name="Foresight Admin Servlet" 
+
+	<servlet name="Foresight Admin Servlet"
 		key="foresight-admin-servlet"
 		class="ca.appbox.jira.plugins.issuedependencyviewer.servlets.ForesightAdminServlet">
-	  	<url-pattern>/foresight-admin</url-pattern>
+		<url-pattern>/foresight-admin</url-pattern>
 	</servlet>
 
-	<issue-tabpanel name="Foresight Dependency Viewer Tab"
+	<issue-tabpanel name="Foresight Issue Dependency Viewer Tab"
 		key="foresight-dependency-graph-issue-panel"
 		class="ca.appbox.jira.plugins.issuedependencyviewer.issuetabpanels.IssueDependencyTabPanel">
 		<label key="ca.appbox.jira.plugins.issuedependencyviewer.issue_tab_title" />
-		<resource type="velocity" name="issue-dependency-graph-panel.vm" location="/templates/dependency-graph-panel.vm" />
+		<resource type="velocity" name="issue-dependency-graph-panel.vm" location="/templates/issue-dependency-graph-panel.vm" />
+		<resource type="velocity" name="dependency-graph-panel.vm" location="/templates/dependency-graph-panel.vm" />
 	</issue-tabpanel>
 	
-	<project-tabpanel name="Foresight Dependency Viewer Tab" key="foresight-dependency-graph-project-panel"
-	class="ca.appbox.jira.plugins.issuedependencyviewer.projectpanels.IssueDependencyProjectPanel">
+	<project-tabpanel name="Foresight Dependency Viewer Tab" 
+		key="foresight-dependency-graph-project-panel"
+		class="ca.appbox.jira.plugins.issuedependencyviewer.projectpanels.IssueDependencyProjectPanel">
 		<label key="ca.appbox.jira.plugins.issuedependencyviewer.project_tab_title" />
-		<resource type="velocity" name="project-dependency-graph-panel.vm" location="/templates/dependency-graph-panel.vm" />
+		<resource type="velocity" name="project-dependency-graph-panel.vm" location="/templates/project-dependency-graph-panel.vm" />
+		<resource type="velocity" name="dependency-graph-panel.vm" location="/templates/dependency-graph-panel.vm" />
 	</project-tabpanel>
 	
 </atlassian-plugin>

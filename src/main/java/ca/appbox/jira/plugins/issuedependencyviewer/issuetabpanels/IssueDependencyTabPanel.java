@@ -14,37 +14,35 @@ import com.atlassian.jira.plugin.issuetabpanel.ShowPanelRequest;
 
 /**
  * Manages the issue tab panel for viewing dependencies between issues.
- * 
- * @author Jean Arcand
  */
-public final class IssueDependencyTabPanel extends AbstractIssueTabPanel3 implements IssueTabPanel3{
+public final class IssueDependencyTabPanel extends AbstractIssueTabPanel3 implements IssueTabPanel3 {
 
 	private static final String ISSUE_TAB_PANEL_VELOCITY_TEMPLATE = "issue-dependency-graph-panel.vm";
 
 	private IssueTabPanelModuleDescriptor issueTabPanelModuleDescriptor;
-	
+
 	public IssueDependencyTabPanel() {
 		super();
 	}
+
 	@Override
 	public List<IssueAction> getActions(GetActionsRequest request) {
 		final Issue issue = request.issue();
 		final List<IssueAction> actions = new ArrayList<IssueAction>();
 		actions.add(new IssueAction() {
-			
+
 			@Override
 			public boolean isDisplayActionAllTab() {
 				return false;
 			}
-			
+
 			@Override
 			public Date getTimePerformed() {
 				return new Date();
 			}
-			
+
 			@Override
 			public String getHtml() {
-				//String issueHtml = "<input class=\"hidden\" name=\"issueId\" value=\"" + issue.getId() + "\"/>";
 				return issueTabPanelModuleDescriptor.getHtml(ISSUE_TAB_PANEL_VELOCITY_TEMPLATE);
 			}
 		});
@@ -55,11 +53,9 @@ public final class IssueDependencyTabPanel extends AbstractIssueTabPanel3 implem
 	public void init(IssueTabPanelModuleDescriptor issueTabPanelModuleDescriptor) {
 		this.issueTabPanelModuleDescriptor = issueTabPanelModuleDescriptor;
 	}
-	
+
 	@Override
-	public boolean showPanel(ShowPanelRequest arg0) {
-		// TODO Auto-generated method stub
+	public boolean showPanel(ShowPanelRequest request) {
 		return true;
 	}
-
 }

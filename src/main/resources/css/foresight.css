@@ -1,59 +1,99 @@
-#foresight issue-dependency-viewer-graph-container {
-  min-height:500px;
+#foresight #issue-dependency-viewer-graph-container {
+  min-height: 500px;
   width: 100%;
+  position: relative;
   overflow: hidden;
+  background-color: #fafbfc;
+  border: 1px solid #ebecf0;
+  border-radius: 3px;
 }
 
-svg#issue-dependency-viewer-graph{
-        display: block; 
-        
-        /*width: 80%; margin: 0 auto;*/
+#foresight .foresight-form-row {
+  display: inline-block;
+  margin-right: 15px;
+  margin-bottom: 8px;
+  vertical-align: middle;
+}
+
+#foresight .foresight-form-label {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+#foresight .foresight-input {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+#foresight select.foresight-input {
+  height: 30px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid #dfe1e6;
+  background: #fff;
+}
+
+svg#issue-dependency-viewer-graph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+canvas#foresight-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+canvas#foresight-webgl-canvas:active {
+  cursor: grabbing;
 }
 
 #foresight canvas#foresight-legend {
-	clear:both;
-	margin: 0 auto;
-	/*height: 200px;*/
-	/*width: 848px;*/
+  clear: both;
+  margin: 10px auto;
+  display: block;
 }
 
 .foresight-path-link {
   fill: none;
   stroke: #666;
-  stroke-width: 1.5px; 
+  stroke-width: 1.5px;
 }
 
 .foresight-path-link-system {
   fill: none;
   stroke: #666;
-  stroke-width: 1.5px; 
+  stroke-width: 1.5px;
   stroke-dasharray: 0,2 1;
 }
 
 .foresight-circle {
   stroke: #333;
   stroke-width: 1.5px;
-}
-
-.foresight-text {
-  font: 10px sans-serif;
-  pointer-events: none;
-}
-
-.foresight-form-label {
-  width: 200px;
-  float: left;
+  cursor: pointer;
 }
 
 .foresight-text-striked {
-	color: #aaaaaa;
+  text-decoration: line-through;
+  color: #aaaaaa;
 }
 
 .foresight-resolved {
-	opacity: 0.5;
+  opacity: 0.5;
 }
 
-.foresight-input {
-  margin-top: 4px;
-  margin-bottom: 4px;
+.foresight-tooltip {
+  position: absolute;
+  padding: 8px 12px;
+  font-size: 12px;
+  background: rgba(9, 30, 66, 0.85);
+  color: #fff;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 1000;
+  display: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  max-width: 250px;
 }
