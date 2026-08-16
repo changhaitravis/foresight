@@ -7,8 +7,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-//import ca.appbox.jira.plugins.issuedependencyviewer.graph.GraphBuilder;
-//import ca.appbox.jira.plugins.issuedependencyviewer.servlets.response.GraphResponseBuilder;
 import ca.appbox.jira.plugins.issuedependencyviewer.servlets.response.SettingsResponseBuilder;
 import ca.appbox.jira.plugins.issuedependencyviewer.settings.ForesightSettings;
 
@@ -17,14 +15,12 @@ import com.atlassian.sal.api.pluginsettings.PluginSettingsFactory;
 
 /**
  * Servlet that handles the plugin settings.
- * 
- * @author Jean Arcand
  */
 public class ForesightSettingsServlet extends HttpServlet {
 
 	private static final long serialVersionUID = -4486823641817126268L;
 	
-	private ConstantsManager constantsManager;
+	private final ConstantsManager constantsManager;
 	private final PluginSettingsFactory pluginSettingsFactory;
 
 	public ForesightSettingsServlet(ConstantsManager constantsManager, PluginSettingsFactory pluginSettingsFactory) {
@@ -41,7 +37,7 @@ public class ForesightSettingsServlet extends HttpServlet {
 		
 		// output the response
 		String graphResponse = new SettingsResponseBuilder().toJson(pluginSettings);
-		
-		resp.getWriter().write(graphResponse.toString());
+		resp.setContentType("application/json;charset=utf-8");
+		resp.getWriter().write(graphResponse);
 	}
 }

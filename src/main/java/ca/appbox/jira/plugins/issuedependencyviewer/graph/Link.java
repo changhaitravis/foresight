@@ -4,8 +4,6 @@ import com.atlassian.jira.issue.link.IssueLink;
 
 /**
  * Link between 2 nodes (issue dependency).
- * 
- * @author Jean Arcand
  */
 public final class Link {
 
@@ -24,45 +22,45 @@ public final class Link {
 		return this.correspondingLink.getDestinationId();
 	}
 
+	public String getName() {
+		if (!this.correspondingLink.isSystemLink() && this.correspondingLink.getIssueLinkType() != null) {
+			return this.correspondingLink.getIssueLinkType().getName();
+		}
+		return "System";
+	}
+
 	public String getOutward() {
 		String outward = "";
-		
-		if (!this.correspondingLink.isSystemLink()) {
+		if (!this.correspondingLink.isSystemLink() && this.correspondingLink.getIssueLinkType() != null) {
 			outward = this.correspondingLink.getIssueLinkType().getOutward();
 		}
-		
 		return outward;
 	}
 
 	public String getInward() {
 		String inward = "";
-		
-		if (!this.correspondingLink.isSystemLink()) {
+		if (!this.correspondingLink.isSystemLink() && this.correspondingLink.getIssueLinkType() != null) {
 			inward = this.correspondingLink.getIssueLinkType().getInward();
 		}
-		
 		return inward;
-	}
-	
-	public String getName() {
-		String name = "";
-		
-		if (!this.correspondingLink.isSystemLink()) {
-			name = this.correspondingLink.getIssueLinkType().getName();
-		}
-		
-		return name;
 	}
 	
 	public boolean isSystemLink() {
 		return this.correspondingLink.isSystemLink();
 	}
 
+	public Long getLinkTypeId() {
+		if (!this.correspondingLink.isSystemLink() && this.correspondingLink.getIssueLinkType() != null) {
+			return this.correspondingLink.getIssueLinkType().getId();
+		}
+		return null;
+	}
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((correspondingLink.getId() == null) ? 0 : correspondingLink.getId().hashCode());
+		result = prime * result + ((correspondingLink == null || correspondingLink.getId() == null) ? 0 : correspondingLink.getId().hashCode());
 		return result;
 	}
 
@@ -75,8 +73,8 @@ public final class Link {
 		if (getClass() != obj.getClass())
 			return false;
 		Link other = (Link) obj;
-		if (correspondingLink.getId() == null) {
-			if (other.correspondingLink.getId() != null)
+		if (correspondingLink == null || correspondingLink.getId() == null) {
+			if (other.correspondingLink != null && other.correspondingLink.getId() != null)
 				return false;
 		} else if (!correspondingLink.getId().equals(other.correspondingLink.getId()))
 			return false;

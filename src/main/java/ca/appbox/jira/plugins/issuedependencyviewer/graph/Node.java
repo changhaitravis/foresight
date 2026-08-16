@@ -2,12 +2,8 @@ package ca.appbox.jira.plugins.issuedependencyviewer.graph;
 
 import com.atlassian.jira.issue.MutableIssue;
 
-
 /**
  * Node of the graph (jira issue).
- * 
- * @author Jean Arcand
- *
  */
 public final class Node {
 
@@ -29,27 +25,31 @@ public final class Node {
 	public Long getId() {
 		return this.correspondingIssue.getId();
 	}
-	
-	public String getType() {
-		return this.correspondingIssue.getIssueTypeObject().getName();
-	}
 
 	public String getSummary() {
 		return this.correspondingIssue.getSummary();
 	}
-	
+
 	public String getStatus() {
-		return this.correspondingIssue.getStatusObject().getName();
+		if (this.correspondingIssue.getStatusObject() != null) {
+			return this.correspondingIssue.getStatusObject().getName();
+		}
+		return "";
 	}
 	
+	public String getType() {
+		if (this.correspondingIssue.getIssueTypeObject() != null) {
+			return this.correspondingIssue.getIssueTypeObject().getName();
+		}
+		return "";
+	}
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime
-				* result
-				+ ((correspondingIssue.getId() == null) ? 0 : correspondingIssue.getId()
-						.hashCode());
+		result = prime * result
+				+ ((correspondingIssue == null || correspondingIssue.getId() == null) ? 0 : correspondingIssue.getId().hashCode());
 		return result;
 	}
 
@@ -62,8 +62,8 @@ public final class Node {
 		if (getClass() != obj.getClass())
 			return false;
 		Node other = (Node) obj;
-		if (correspondingIssue.getId() == null) {
-			if (other.correspondingIssue.getId() != null)
+		if (correspondingIssue == null || correspondingIssue.getId() == null) {
+			if (other.correspondingIssue != null && other.correspondingIssue.getId() != null)
 				return false;
 		} else if (!correspondingIssue.getId().equals(other.correspondingIssue.getId()))
 			return false;

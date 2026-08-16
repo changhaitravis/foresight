@@ -12,12 +12,10 @@ import com.atlassian.sal.api.pluginsettings.PluginSettingsFactory;
 
 /**
  * Settings of the plugin.
- * 
- * @author Jean Arcand
  */
 public class ForesightSettings {
 
-	private ConstantsManager constantsManager;
+	private final ConstantsManager constantsManager;
 	private static final String PLUGIN_STORAGE_KEY = "ca.appbox.jira.plugins.issuedependencyviewer.colors";
 	private final PluginSettingsFactory pluginSettingsFactory;
 	
@@ -28,7 +26,6 @@ public class ForesightSettings {
 	}
 
 	public Map<String, String> getColorCodesByIssueTypes() {
-		
 		PluginSettings pluginSettings = pluginSettingsFactory.createGlobalSettings();
 		Map<String, String> colorCodesByIssueTypes = new HashMap<String, String>();
 		List<IssueType> allIssueTypes = new ArrayList<IssueType>(constantsManager.getAllIssueTypeObjects());
@@ -36,14 +33,13 @@ public class ForesightSettings {
 		for (IssueType currentIssueType : allIssueTypes) {
 			String currentIssueTypeName = currentIssueType.getName();
 			String thisColor = (String) pluginSettings.get(PLUGIN_STORAGE_KEY + "." + currentIssueTypeName);
-			if (thisColor != null){
+			if (thisColor != null) {
 				colorCodesByIssueTypes.put(currentIssueTypeName, thisColor);
-			}else{
-			colorCodesByIssueTypes.put(currentIssueTypeName, 
-					JiraDefaultIssueTypes.fromJiraName(currentIssueTypeName).getColorCode());
+			} else {
+				colorCodesByIssueTypes.put(currentIssueTypeName, 
+						JiraDefaultIssueTypes.fromJiraName(currentIssueTypeName).getColorCode());
 			}
 		}
 		return colorCodesByIssueTypes;
 	}
 }
-

@@ -6,22 +6,28 @@ import java.util.List;
 
 /**
  * Dependency graph.
- * 
- * @author Jean Arcand
  */
 public final class Graph {
 
-	private List<Node> nodes = new ArrayList<Node>();
-	private List<Link> links = new ArrayList<Link>();
+	private final List<Node> nodes = new ArrayList<Node>();
+	private final List<Link> links = new ArrayList<Link>();
 
 	public void addNode(Node newNode) {
-		if (!this.containsNode(newNode.getName())) {
+		if (newNode != null && !this.containsNode(newNode.getId())) {
 			nodes.add(newNode);
 		}
 	}
 	
-	public boolean containsNode(String nodeKey) {
-		return this.nodes.contains(nodeKey);
+	public boolean containsNode(Long nodeId) {
+		if (nodeId == null) {
+			return false;
+		}
+		for (Node n : nodes) {
+			if (nodeId.equals(n.getId())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public List<Node> getNodes() {
@@ -29,7 +35,7 @@ public final class Graph {
 	}
 	
 	public void addLink(Link newLink) {
-		if (!this.containsLink(newLink)) {
+		if (newLink != null && !this.containsLink(newLink)) {
 			links.add(newLink);
 		}
 	}

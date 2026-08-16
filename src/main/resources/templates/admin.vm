@@ -13,8 +13,7 @@
     #foreach ($issueType in $context.keySet())
 	
         <div class="field-group">
-             <label for="IssueType">IssueType:</label>
-             $issueType
+             <label for="$issueType">$issueType</label>
         </div>
         <div class="field-group">
              <label for="color">Color:</label>
@@ -22,9 +21,9 @@
         </div>
         
     #end
-        <div class="field-group">
-            <input type="submit" value="Save" class="button"/>
-        </div>
+    <div class="field-group">
+        <input type="submit" value="Save" class="aui-button aui-button-primary">
+    </div>
     </form>
   </body>
 </html>

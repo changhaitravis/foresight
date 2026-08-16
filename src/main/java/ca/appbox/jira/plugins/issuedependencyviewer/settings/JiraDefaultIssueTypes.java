@@ -1,9 +1,7 @@
 package ca.appbox.jira.plugins.issuedependencyviewer.settings;
 
 /**
- * An enum with the default jira issue types.
- * 
- * @author Jean Arcand
+ * Jira issue types and their default colors.
  */
 public enum JiraDefaultIssueTypes {
 
@@ -14,44 +12,33 @@ public enum JiraDefaultIssueTypes {
 	BUG("Bug", "#FF0000"), 
 	EPIC("Epic", "#FFA500"),
 	STORY("Story", "#FFA500"),
-	TEST("Test", "#B2FFFF"), //Zephyr Add-On issue type?
+	TEST("Test", "#B2FFFF"),
 	UNKNOWN("Unknown", "#CCCCCC");
 
-	private String defaultJiraName;
-	private String colorCode;
+	private final String defaultJiraName;
+	private final String colorCode;
 
 	private JiraDefaultIssueTypes(String defaultJiraName, String colorCode) {
 		this.defaultJiraName = defaultJiraName;
 		this.colorCode = colorCode;
 	}
 
-	public static JiraDefaultIssueTypes fromJiraName(String issueTypeName) {
-			
-		JiraDefaultIssueTypes  matchingValue = JiraDefaultIssueTypes .UNKNOWN;
-		
-		for (JiraDefaultIssueTypes  currentEnumValue : JiraDefaultIssueTypes .values()) {
-		
-			if (currentEnumValue.getDefaultJiraName().equals(issueTypeName)) {
-				matchingValue = currentEnumValue;
-				break;
+	public static JiraDefaultIssueTypes fromJiraName(String jiraName) {
+		if (jiraName != null) {
+			for (JiraDefaultIssueTypes currentIssueType : JiraDefaultIssueTypes.values()) {
+				if (jiraName.equalsIgnoreCase(currentIssueType.getDefaultJiraName())) {
+					return currentIssueType;
+				}
 			}
 		}
-		return matchingValue;
+		return JiraDefaultIssueTypes.UNKNOWN;
 	}
 
 	public String getDefaultJiraName() {
 		return defaultJiraName;
 	}
 
-	public void setDefaultJiraName(String defaultJiraName) {
-		this.defaultJiraName = defaultJiraName;
-	}
-
 	public String getColorCode() {
 		return colorCode;
-	}
-
-	public void setColorCode(String colorCode) {
-		this.colorCode = colorCode;
 	}
 }
