@@ -11,4 +11,4 @@ An issue dependency visualization plugin for JIRA.
 - Interactive zooming, panning, node dragging, and issue tooltips.
 
 ## Version Support
-Updated to support modern Atlassian Jira versions (Jira 7.x, Jira 8.x, and Jira Software).
+Updated to support modern Atlassian Jira versions, including Jira Data Center 11.3 LTS (as well as Jira 7.x, 8.x, 9.x, 10.x, and 11.x).
